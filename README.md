@@ -1,5 +1,7 @@
 # mcpolyglot
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ishay60-mcpolyglot-0f72bcfc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ishay60-mcpolyglot-0f72bcfc)
+
 > One config, one CLI — turns the databases and REST APIs you already have (Postgres, MySQL, SQLite, MongoDB, OpenAPI) into [Model Context Protocol](https://modelcontextprotocol.io) servers for Claude, GPT, Cursor, and any other agent that speaks MCP.
 
 [![CI](https://github.com/ishay60/mcpolyglot/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/ishay60/mcpolyglot/actions/workflows/ci.yml)
