@@ -1,0 +1,60 @@
+name: OIDC test (temporary)
+
+# No token here, and no trusted publisher exists yet, so npm must refuse this.
+on:
+  push:
+    branches: [claude/project-thread-5wht8l]
+
+# Required by the changesets action: contents (push the version PR) and
+# pull-requests (open/update the version PR). id-token lets npm verify this
+# workflow for trusted publishing; npm adds provenance automatically.
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+jobs:
+  release:
+    name: Version & publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9.12.0
+
+      - uses: actions/setup-node@v7
+        with:
+          # npm 11.5.1+ is required for trusted publishing; Node 22 ships npm 10.
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Create Release Pull Request or Publish
+        id: changesets
+        uses: changesets/action@v2
+        with:
+          # v2 renamed these inputs (publish -> publish-script, version ->
+          # version-script, commit -> commit-message, title -> pr-title).
+          publish-script: pnpm exec changeset publish --tag release-test --no-git-tag
+          create-github-releases: false
+          push-git-tags: false
+          version-script: pnpm exec changeset version
+          commit-message: 'chore(release): version packages'
+          pr-title: 'chore(release): version packages'
+        env:
+          NPM_CONFIG_LOGLEVEL: silly
+      - if: always()
+        run: |
+          npm -v
+          grep -rihE "oidc|ENEEDAUTH" ~/.npm/_logs || echo "no oidc lines"
