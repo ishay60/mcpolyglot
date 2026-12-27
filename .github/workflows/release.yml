@@ -8,18 +8,22 @@ name: Release
 #
 #   2. If no pending changesets exist, it runs `changeset publish`, which
 #      `npm publish`-es every package whose version doesn't yet exist on the
-#      registry. Provenance is enabled per-package via publishConfig.
+#      registry.
 #
-# Required repo secret: NPM_TOKEN — an npm Automation token with publish
-# scope on the @mcpolyglot org. The workflow no-ops cleanly until that's set.
+# Auth is npm trusted publishing (OIDC), so there is no npm token. Each package
+# on npmjs.com needs a GitHub Actions trusted publisher with:
+#   user ishay60, repository mcpolyglot, workflow release.yml, no environment,
+#   and `npm publish` allowed.
+# Renaming this file breaks publishing until those entries are recreated.
+# https://docs.npmjs.com/trusted-publishers
 
 on:
   push:
     branches: [develop]
 
 # Required by the changesets action: contents (push the version PR) and
-# pull-requests (open/update the version PR). id-token is required for npm
-# provenance so the published tarball is cryptographically tied to this run.
+# pull-requests (open/update the version PR). id-token lets npm verify this
+# workflow for trusted publishing; npm adds provenance automatically.
 permissions:
   contents: write
   pull-requests: write
@@ -43,11 +47,9 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          # npm 11.5.1+ is required for trusted publishing; Node 22 ships npm 10.
+          node-version: 24
           cache: pnpm
-          # changesets/action v2 no longer writes an .npmrc from NPM_TOKEN;
-          # setup-node does it from registry-url + NODE_AUTH_TOKEN instead.
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -65,5 +67,3 @@ jobs:
           version-script: pnpm exec changeset version
           commit-message: 'chore(release): version packages'
           pr-title: 'chore(release): version packages'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
