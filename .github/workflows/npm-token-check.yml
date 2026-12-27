@@ -1,0 +1,28 @@
+name: npm token check (temporary)
+
+# Read-only: asks npm who the token belongs to and what it can access.
+# It never publishes.
+on:
+  push:
+    branches: [claude/project-thread-1vw7ym]
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Token is accepted by npm
+        run: npm whoami
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Package access
+        if: always()
+        run: npm access list packages @mcpolyglot --json
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
