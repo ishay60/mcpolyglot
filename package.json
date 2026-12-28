@@ -29,13 +29,13 @@
     "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.1.0",
-    "@types/node": "^26.6.11",
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "2.1.9",
     "eslint": "^10",
-    "prettier": "^3.10.2",
-    "tsx": "^4.23.15",
-    "turbo": "^2.11.13",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "turbo": "^2.11.17",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8",
     "vitest": "^2.1.1"

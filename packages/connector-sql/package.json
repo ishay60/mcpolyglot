@@ -34,12 +34,12 @@
   },
   "optionalDependencies": {
     "better-sqlite3": "^13.2.0",
-    "mysql2": "^3.26.1",
+    "mysql2": "^3.27.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "typescript": "^6.0.3",
     "vitest": "^2.1.1"
